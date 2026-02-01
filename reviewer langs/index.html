@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine?</title>
+  <style>
+    :root{
+      --bg1:#ff6aa2;
+      --bg2:#ffb6c1;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --yes:#ff2e63;
+      --no:#6c757d;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(circle at 20% 20%, #fff 0 2px, transparent 3px) 0 0/28px 28px,
+                  radial-gradient(circle at 80% 30%, #fff 0 2px, transparent 3px) 0 0/34px 34px,
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+
+      @keyframes dodgeMove {
+        0%   { transform: scale(1) rotate(0deg); }
+        35%  { transform: scale(1.12) rotate(-4deg); }
+        70%  { transform: scale(0.98) rotate(3deg); }
+        100% { transform: scale(1) rotate(0deg); }
+      }
+
+#noBtn.dodging {
+  animation: dodgeMove 180ms ease;
+}
+
+
+    /* floating hearts background */
+    .heart{
+      position:absolute;
+      width:14px; height:14px;
+      background:#fff;
+      transform: rotate(45deg);
+      opacity:.35;
+      animation: floatUp linear infinite;
+      filter: blur(.2px);
+    }
+    .heart:before, .heart:after{
+      content:"";
+      position:absolute;
+      width:14px; height:14px;
+      background:#fff;
+      border-radius:50%;
+    }
+    .heart:before{ left:-7px; top:0; }
+    .heart:after{ left:0; top:-7px; }
+
+    @keyframes floatUp{
+      from{ transform: translateY(120vh) rotate(45deg); }
+      to{ transform: translateY(-20vh) rotate(45deg); }
+    }
+
+    .card{
+      width:min(720px, 92vw);
+      padding: clamp(18px, 3vw, 28px);
+      border-radius: 22px;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.55);
+      position:relative;
+      z-index:2;
+      text-align:center;
+    }
+
+    h1{
+      margin: 0 0 8px;
+      font-size: clamp(28px, 5vw, 46px);
+      letter-spacing: .5px;
+    }
+    p{
+      margin: 0 0 18px;
+      font-size: clamp(14px, 2.2vw, 18px);
+      opacity:.9;
+    }
+
+    .stage{
+      position:relative;
+      width:min(520px, 90vw);
+      height: 220px;
+      margin: 0 auto;
+      border-radius: 18px;
+      background: rgba(255,255,255,.55);
+      border: 1px dashed rgba(255, 46, 99, .35);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+
+    .buttons{
+      position:relative;
+      width:100%;
+      height:100%;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      border-radius: 999px;
+      padding: 12px 18px;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      user-select:none;
+      position:absolute;
+    }
+
+    #yesBtn{
+      background: var(--yes);
+      color:#fff;
+      font-size: 20px;
+      padding: 16px 30px;
+      box-shadow: 0 14px 28px rgba(255, 46, 99, .35);
+      left: 50%;
+      top: 55%;
+      transform: translate(-90%, -50%) scale(1.15);
+    }
+    #yesBtn:hover{ transform: translate(-90%, -50%) scale(1.22); filter: brightness(1.05); }
+    #yesBtn:active{ transform: translate(-90%, -50%) scale(1.12); }
+
+    #noBtn{
+      background: var(--no);
+      color:#fff;
+      font-size: 16px;
+      padding: 12px 22px;
+      box-shadow: 0 10px 18px rgba(0,0,0,.18);
+      left: 50%;
+      top: 55%;
+      transform: translate(30%, -50%);
+    }
+    #noBtn:hover{ filter: brightness(1.05); }
+
+    .result{
+      margin-top: 14px;
+      min-height: 26px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .badge{
+      display:inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 46, 99, .12);
+      border: 1px solid rgba(255, 46, 99, .25);
+      font-weight: 650;
+    }
+
+    /* small screens */
+    @media (max-width: 420px){
+      .stage{ height: 240px; }
+      #yesBtn{ font-size: 18px; padding: 14px 26px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- background hearts -->
+  <script>
+    // generate floating hearts in the background
+    const HEARTS = 18;
+    for(let i=0;i<HEARTS;i++){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const left = Math.random()*100;
+      const dur = 6 + Math.random()*8;
+      const delay = -Math.random()*dur;
+      const size = 10 + Math.random()*16;
+      h.style.left = left + 'vw';
+      h.style.animationDuration = dur + 's';
+      h.style.animationDelay = delay + 's';
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      h.style.opacity = (0.18 + Math.random()*0.35).toFixed(2);
+      document.body.appendChild(h);
+      // update pseudo-elements sizes (simple way: scale via transform)
+      h.style.transform = `rotate(45deg) scale(${size/14})`;
+    }
+  </script>
+
+  <div class="card">
+    <h1>Jemuel Will you be my valentine? 💘</h1>
+
+    <div class="stage" id="stage">
+      <div class="buttons">
+        <button id="yesBtn" aria-label="Yes">YES 💖</button>
+        <button id="noBtn" aria-label="No">No 🙈</button>
+      </div>
+    </div>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const result = document.getElementById('result');
+    const tip = document.getElementById('tip');
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function moveNoButton(){
+  const stageRect = stage.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+
+  const pad = 14;
+  const maxX = stageRect.width - btnRect.width - pad;
+  const maxY = stageRect.height - btnRect.height - pad;
+
+  const x = pad + Math.random() * clamp(maxX - pad, 0, maxX);
+  const y = pad + Math.random() * clamp(maxY - pad, 0, maxY);
+
+  // remove animation class para mag re-trigger
+  noBtn.classList.remove("dodging");
+  void noBtn.offsetWidth; // force reflow (para gumana ulit animation)
+
+  // move
+  noBtn.style.left = x + "px";
+  noBtn.style.top  = y + "px";
+  noBtn.style.transform = "none";
+
+  // add animation class
+  noBtn.classList.add("dodging");
+  }
+
+
+    // Initial nudge so it starts in a reasonable spot
+    moveNoButton();
+
+    // Run away on hover / pointer / focus (accessibility)
+    noBtn.addEventListener('pointerenter', moveNoButton);
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('focus', moveNoButton);
+
+    // For mobile: if they try to tap it, it jumps
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+
+    // Prevent actually choosing "No" 😄
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoButton();
+      result.textContent = "Uy! Umiilag siya 😆";
+    });
+
+    yesBtn.addEventListener('click', () => {
+      result.textContent = "Yieee! 💞 See you on a date! 🍫🌹";
+      // little celebration: spawn hearts quickly
+      for(let i=0;i<10;i++){
+        const h = document.createElement('div');
+        h.className = 'heart';
+        const left = 10 + Math.random()*80;
+        const dur = 2.5 + Math.random()*2.5;
+        const size = 10 + Math.random()*14;
+        h.style.left = left + 'vw';
+        h.style.animationDuration = dur + 's';
+        h.style.opacity = "0.55";
+        h.style.transform = `rotate(45deg) scale(${size/14})`;
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(), (dur+0.5)*1000);
+      }
+    });
+
+    // If window resizes, keep No inside stage nicely
+    window.addEventListener('resize', () => moveNoButton());
+  </script>
+</body>
+</html>
